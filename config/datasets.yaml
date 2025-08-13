@@ -1,0 +1,166 @@
+# Dataset Configuration
+# This file contains configurations for various datasets
+
+datasets:
+  # Instruction Following Datasets
+  alpaca:
+    name: "tatsu-lab/alpaca"
+    type: "instruction_following"
+    size: "52K"
+    description: "Stanford Alpaca dataset with instruction-following examples"
+    format_function: "format_alpaca_prompt"
+    recommended_max_length: 512
+    
+  alpaca_gpt4:
+    name: "vicgalle/alpaca-gpt4"
+    type: "instruction_following"
+    size: "52K"
+    description: "Alpaca dataset regenerated with GPT-4"
+    format_function: "format_alpaca_prompt"
+    recommended_max_length: 512
+    
+  dolly:
+    name: "databricks/databricks-dolly-15k"
+    type: "instruction_following"
+    size: "15K"
+    description: "High-quality instruction-following dataset"
+    format_function: "format_dolly_prompt"
+    recommended_max_length: 1024
+
+  # Code Datasets
+  code_alpaca:
+    name: "sahil2801/CodeAlpaca-20k"
+    type: "code_instruction"
+    size: "20K"
+    description: "Code instruction following dataset"
+    format_function: "format_code_prompt"
+    recommended_max_length: 1024
+    
+  # Conversation Datasets
+  sharegpt:
+    name: "anon8231489123/ShareGPT_Vicuna_unfiltered"
+    type: "conversation"
+    size: "90K"
+    description: "Conversation dataset from ShareGPT"
+    format_function: "format_conversation_prompt"
+    recommended_max_length: 2048
+
+  # Math Datasets
+  gsm8k:
+    name: "gsm8k"
+    subset: "main"
+    type: "math_reasoning"
+    size: "8.5K"
+    description: "Grade school math word problems"
+    format_function: "format_math_prompt"
+    recommended_max_length: 512
+
+# Dataset Formatting Functions
+format_functions:
+  format_alpaca_prompt: |
+    def format_alpaca_prompt(example):
+        instruction = example.get("instruction", "")
+        input_text = example.get("input", "")
+        output = example.get("output", "")
+        
+        if input_text:
+            prompt = f'''Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.
+
+    ### Instruction:
+    {instruction}
+
+    ### Input:
+    {input_text}
+
+    ### Response:
+    '''
+        else:
+            prompt = f'''Below is an instruction that describes a task. Write a response that appropriately completes the request.
+
+    ### Instruction:
+    {instruction}
+
+    ### Response:
+    '''
+        
+        return {
+            "prompt": prompt,
+            "response": output,
+            "text": prompt + output
+        }
+
+  format_dolly_prompt: |
+    def format_dolly_prompt(example):
+        instruction = example.get("instruction", "")
+        context = example.get("context", "")
+        response = example.get("response", "")
+        
+        if context:
+            prompt = f'''### Context:
+    {context}
+
+    ### Question:
+    {instruction}
+
+    ### Answer:
+    '''
+        else:
+            prompt = f'''### Question:
+    {instruction}
+
+    ### Answer:
+    '''
+        
+        return {
+            "prompt": prompt,
+            "response": response,
+            "text": prompt + response
+        }
+
+  format_code_prompt: |
+    def format_code_prompt(example):
+        instruction = example.get("instruction", "")
+        input_text = example.get("input", "")
+        output = example.get("output", "")
+        
+        if input_text:
+            prompt = f'''### Task:
+    {instruction}
+
+    ### Code:
+    {input_text}
+
+    ### Solution:
+    '''
+        else:
+            prompt = f'''### Task:
+    {instruction}
+
+    ### Solution:
+    '''
+        
+        return {
+            "prompt": prompt,
+            "response": output,
+            "text": prompt + output
+        }
+
+# Data Processing Settings
+processing:
+  # Tokenization
+  max_length: 512
+  padding: false
+  truncation: true
+  
+  # Splitting
+  train_size: 0.9
+  test_size: 0.1
+  seed: 42
+  
+  # Filtering
+  min_length: 10
+  max_length: 2048
+  
+  # Quality Control
+  remove_duplicates: true
+  filter_empty: true

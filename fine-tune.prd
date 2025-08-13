@@ -1,0 +1,78 @@
+You are an expert AI engineer and Python developer. Create a complete sample project that demonstrates how to fine-tune an open-source LLaMA model (for example, LLaMA 2-7B or LLaMA 3) locally in Python.
+
+Requirements:
+
+1.Project Structure
+
+Provide a suggested folder structure for the project (data/, scripts/, models/, etc.).
+
+Include all Python files with clear naming (train.py, inference.py, prepare_data.py).
+
+2.Environment Setup
+
+List all necessary dependencies in a requirements.txt file.
+
+Use Hugging Face transformers, peft (for LoRA fine-tuning), datasets, and accelerate.
+
+Include any OS-level prerequisites (e.g., GPU, CUDA version).
+
+Show exact installation commands (e.g., pip install ...).
+
+3. Dataset Preparation
+
+Show how to load a small example dataset from Hugging Face Datasets (e.g., tatsu-lab/alpaca or a small text dataset).
+
+Include a Python script prepare_data.py to tokenize and split the dataset into train/validation sets.
+
+4. Fine-tuning Script
+
+Implement train.py that:
+
+Loads the base LLaMA model from Hugging Face Hub.
+
+Applies LoRA fine-tuning using PEFT.
+
+Uses a training configuration (batch size, learning rate, epochs).
+
+Saves the fine-tuned model locally in models/finetuned/.
+
+Make it easy to change parameters via command-line arguments.
+
+5.Inference Script
+
+Implement inference.py to load the fine-tuned model and run sample prompts interactively.
+
+6. Running Instructions
+
+Provide a README.md with step-by-step commands to:
+
+Create a Python virtual environment
+
+Install dependencies
+
+Download & prepare the dataset
+
+Fine-tune the model
+
+Run inference locally
+
+Include example shell commands (Linux/Mac) and any Windows-specific notes.
+
+7.Optimization Notes
+
+Add comments on:
+
+Running on consumer GPUs with limited VRAM (8–12 GB) using 4-bit quantization (bitsandbytes).
+
+Using smaller LLaMA models if hardware is limited.
+
+How to switch to full fine-tuning on larger GPUs.
+
+10.Code Quality
+
+Comment every important section so beginners can follow along.
+
+Ensure all scripts are runnable without editing internal paths (relative paths only).
+
+11. Use best coding standards and generate code base as well as documentation.
+

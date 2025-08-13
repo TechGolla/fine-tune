@@ -1,0 +1,126 @@
+# Supported Models Configuration
+# This file contains configurations for different LLaMA model variants
+
+models:
+  # LLaMA 2 Models
+  llama2_7b:
+    name: "meta-llama/Llama-2-7b-hf"
+    parameters: "7B"
+    memory_requirements:
+      full_precision: "28GB"
+      fp16: "14GB"
+      4bit: "4-6GB"
+    recommended_config:
+      batch_size: 4
+      gradient_accumulation_steps: 4
+      lora_r: 16
+      max_length: 512
+    
+  llama2_13b:
+    name: "meta-llama/Llama-2-13b-hf"
+    parameters: "13B"
+    memory_requirements:
+      full_precision: "52GB"
+      fp16: "26GB"
+      4bit: "8-10GB"
+    recommended_config:
+      batch_size: 2
+      gradient_accumulation_steps: 8
+      lora_r: 16
+      max_length: 512
+
+  llama2_70b:
+    name: "meta-llama/Llama-2-70b-hf"
+    parameters: "70B"
+    memory_requirements:
+      full_precision: "280GB"
+      fp16: "140GB"
+      4bit: "35-40GB"
+    recommended_config:
+      batch_size: 1
+      gradient_accumulation_steps: 16
+      lora_r: 8
+      max_length: 256
+
+  # Code Llama Models
+  code_llama_7b:
+    name: "codellama/CodeLlama-7b-hf"
+    parameters: "7B"
+    memory_requirements:
+      full_precision: "28GB"
+      fp16: "14GB"
+      4bit: "4-6GB"
+    recommended_config:
+      batch_size: 4
+      gradient_accumulation_steps: 4
+      lora_r: 16
+      max_length: 1024
+      
+  code_llama_13b:
+    name: "codellama/CodeLlama-13b-hf"
+    parameters: "13B"
+    memory_requirements:
+      full_precision: "52GB"
+      fp16: "26GB"
+      4bit: "8-10GB"
+    recommended_config:
+      batch_size: 2
+      gradient_accumulation_steps: 8
+      lora_r: 16
+      max_length: 1024
+
+# GPU Recommendations
+gpu_recommendations:
+  consumer_gpus:
+    rtx_3090:
+      vram: "24GB"
+      recommended_models: ["llama2_7b", "code_llama_7b"]
+      max_batch_size: 4
+      
+    rtx_4090:
+      vram: "24GB"
+      recommended_models: ["llama2_7b", "llama2_13b", "code_llama_7b", "code_llama_13b"]
+      max_batch_size: 4
+      
+    rtx_3080:
+      vram: "10GB"
+      recommended_models: ["llama2_7b"]
+      max_batch_size: 2
+      
+    rtx_3060:
+      vram: "12GB"
+      recommended_models: ["llama2_7b"]
+      max_batch_size: 2
+
+  datacenter_gpus:
+    a100_40gb:
+      vram: "40GB"
+      recommended_models: ["llama2_7b", "llama2_13b", "code_llama_13b"]
+      max_batch_size: 8
+      
+    a100_80gb:
+      vram: "80GB"
+      recommended_models: ["llama2_7b", "llama2_13b", "llama2_70b"]
+      max_batch_size: 16
+      
+    h100:
+      vram: "80GB"
+      recommended_models: ["llama2_7b", "llama2_13b", "llama2_70b"]
+      max_batch_size: 16
+
+# LoRA Configurations by Model Size
+lora_configs:
+  small_models:  # 7B parameters
+    r: 16
+    alpha: 32
+    dropout: 0.1
+    
+  medium_models:  # 13B parameters
+    r: 16
+    alpha: 32
+    dropout: 0.1
+    
+  large_models:  # 70B+ parameters
+    r: 8
+    alpha: 16
+    dropout: 0.05

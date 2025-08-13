@@ -1,0 +1,52 @@
+[
+  {
+    "instruction": "Explain quantum computing in simple terms",
+    "input": "",
+    "expected_topics": ["quantum bits", "superposition", "entanglement"]
+  },
+  {
+    "instruction": "Write a Python function",
+    "input": "Calculate the area of a circle given radius",
+    "expected_code": ["def", "math.pi", "radius", "return"]
+  },
+  {
+    "instruction": "Summarize the main points",
+    "input": "Climate change is a long-term shift in global temperatures and weather patterns. While climate change is natural, human activities have been the main driver since the 1800s, primarily through burning fossil fuels.",
+    "expected_topics": ["climate change", "temperature", "human activities", "fossil fuels"]
+  },
+  {
+    "instruction": "Create a business plan outline",
+    "input": "A mobile app for food delivery",
+    "expected_sections": ["executive summary", "market analysis", "revenue model", "marketing strategy"]
+  },
+  {
+    "instruction": "Explain the concept",
+    "input": "Machine learning",
+    "expected_topics": ["algorithms", "data", "patterns", "predictions"]
+  },
+  {
+    "instruction": "Write a formal email",
+    "input": "Requesting a meeting with your manager",
+    "expected_elements": ["subject", "greeting", "purpose", "closing"]
+  },
+  {
+    "instruction": "Solve this math problem",
+    "input": "If a train travels 120 km in 2 hours, what is its average speed?",
+    "expected_answer": ["60 km/h", "speed = distance/time"]
+  },
+  {
+    "instruction": "Describe the process",
+    "input": "How to make coffee using a French press",
+    "expected_steps": ["heat water", "add coffee", "steep", "press", "serve"]
+  },
+  {
+    "instruction": "Compare and contrast",
+    "input": "Python vs JavaScript programming languages",
+    "expected_aspects": ["syntax", "use cases", "performance", "ecosystem"]
+  },
+  {
+    "instruction": "Provide advice",
+    "input": "How to improve public speaking skills",
+    "expected_tips": ["practice", "preparation", "confidence", "audience engagement"]
+  }
+]
